@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - AgriAid+</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="signup-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div class="auth-container">
+        <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+        <div class="brand-header">
+            <div class="brand-logo"></div>
+            <h1 class="brand-name">AgriAid+</h1>
+        </div>
+
+        <div class="auth-main">
+            <fieldset class="form-fieldset">
+                <div class="auth-step active">
+                    <div class="step-content">
+                        <h2 class="step-title">Create Your Account</h2>
+                        <p class="step-subtitle">Sign up using username and password</p>
+                    </div>
+
+                    <form id="signup-form" class="signup-form">
+
+                        <!-- ROLE SELECTION -->
+                        <div class="role-select" style="margin-bottom: 1rem;">
+                            <label>
+                                <input type="radio" name="role" value="user" checked onchange="toggleOrgFields()"> User
+                            </label>
+                            <label style="margin-left: 1rem;">
+                                <input type="radio" name="role" value="admin" onchange="toggleOrgFields()"> Organization
+                            </label>
+                        </div>
+
+                        <!-- Organization Specific Fields -->
+                        <div id="org-fields" style="display: none;">
+                            <div class="glass-input-wrap">
+                                <div class="glass-input">
+                                    <input type="text" id="contact-input" placeholder="Contact Number (10 digits)">
+                                </div>
+                            </div>
+                            <div class="glass-input-wrap">
+                                <div class="glass-input">
+                                    <input type="text" id="address-input" placeholder="Organization Address">
+                                </div>
+                            </div>
+                            <div class="glass-input-wrap">
+                                <div class="glass-input">
+                                    <input type="text" id="pincode-input" placeholder="Pincode (6 digits)">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-input-wrap">
+                            <div class="glass-input">
+                                <input type="text" id="username-input" placeholder="Username" required>
+                            </div>
+                        </div>
+
+                        <div class="glass-input-wrap">
+                            <div class="glass-input">
+                                <input type="password" id="password-input" placeholder="Password" required>
+                            </div>
+                        </div>
+
+                        <p class="password-hint">
+                            Password must be at least 8 characters and include uppercase, lowercase, and a special
+                            character.
+                        </p>
+
+                        <button type="submit" class="glass-button glass-button-sm">Sign Up</button>
+                    </form>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+
+    <script src="signup-script.js"></script>
+</body>
+
+</html>

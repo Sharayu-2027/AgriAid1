@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - AgriAid+</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="signup-styles.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <fieldset class="form-fieldset">
+            <h2>Login</h2>
+
+            <form id="login-form">
+
+                <!-- ROLE SELECTION -->
+                <div class="role-select" style="margin-bottom: 1rem;">
+                    <label>
+                        <input type="radio" name="role" value="user" checked onchange="toggleLoginOrgFields()"> User
+                    </label>
+                    <label style="margin-left: 1rem;">
+                        <input type="radio" name="role" value="admin" onchange="toggleLoginOrgFields()"> Organization
+                    </label>
+                </div>
+
+                <input type="text" id="login-username" placeholder="Username" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+
+                <!-- Organization Specific Login Fields -->
+                <div id="login-org-fields" style="display: none;">
+                    <input type="text" id="login-contact" placeholder="Contact Number">
+                    <input type="text" id="login-location" placeholder="Location/Address">
+                </div>
+
+                <button type="submit">Login</button>
+            </form>
+        </fieldset>
+    </div>
+
+    <script src="login-script.js"></script>
+</body>
+
+</html>

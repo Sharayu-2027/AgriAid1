@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Trends - AgriAid+</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js for plotting price trends -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="/" class="logo">🌾 AgriAid+</a>
+            <div class="nav-links">
+                <a href="/croppred">🌱 Crop Recommendation</a>
+                <a href="/weather">🌤️ Weather</a>
+                <a href="/market" class="active">📊 Market Trends</a>
+                <a href="/ecom">🛒 Marketplace</a>
+                <a href="/nakshatra-page">🌙 Nakshatra</a>
+            </div>
+            <div class="auth-links">
+                <a href="/login" class="btn-login">🔑 Login</a>
+                <a href="/signup" class="btn-signup">📝 Signup</a>
+            </div>
+        </nav>
+    </header>
+
+    <div style="height: 24px;"></div>
+
+    <div class="container">
+        <section id="market-results" class="results">
+            <div style="margin-bottom: 24px;">
+                <h2>📈 Market Price Trend Explorer</h2>
+                <p style="color: #7f8c8d; font-size: 0.95rem;">
+                    Select a crop and city to see yearly price trends (2020–2025) from the market dataset.
+                </p>
+            </div>
+
+            <!-- Input form: crop + city -->
+            <form id="market-trend-form" class="card" style="margin-bottom: 24px; padding: 20px; border-radius: 16px; background: rgba(26, 26, 26, 0.9); border: 1px solid rgba(74, 124, 89, 0.5);">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; align-items: flex-end;">
+                    <div>
+                        <label for="crop-select" style="display:block; margin-bottom: 6px; font-weight: 600;">Crop</label>
+                        <select id="crop-select" name="crop" required style="width: 100%; padding: 10px; border-radius: 8px;">
+                            <option value="">Select crop</option>
+                            <option value="Onion">Onion</option>
+                            <option value="Potato">Potato</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="city-select" style="display:block; margin-bottom: 6px; font-weight: 600;">City / District</label>
+                        <select id="city-select" name="city" required style="width: 100%; padding: 10px; border-radius: 8px;">
+                            <option value="">Select city</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Nashik">Nashik</option>
+                            <option value="Kolhapur">Kolhapur</option>
+                            <option value="Satara">Satara</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <button type="submit" class="btn" style="width: 100%; max-width: 220px; margin-top: 4px;">
+                            🔍 Show Market Trend
+                        </button>
+                    </div>
+                </div>
+                <p id="market-status" style="margin-top: 10px; font-size: 0.9rem; color: #7f8c8d;"></p>
+            </form>
+
+            <!-- Graph container -->
+            <div class="results" id="market-trend-output" style="display:none;">
+                <h3 id="market-trend-title" style="margin-bottom: 12px;"></h3>
+                <div style="max-width: 720px; margin: 0 auto;">
+                    <canvas id="market-trend-chart" style="width: 100%; height: 220px;"></canvas>
+                </div>
+
+                <!-- Summary / insights -->
+                <div id="market-trend-summary" style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
